@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The OT driving assessment</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caladea:wght@700&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#10151A;
+    --asphalt:#1A2128;
+    --panel:#171E25;
+    --inset:#1E262E;
+    --line:#F2C14E;
+    --go:#5FC9A6;
+    --warn:#E4735A;
+    --txt:#E9ECEA;
+    --body:#BCC7CE;
+    --mute:#7F8C95;
+    --display:"Caladea",Georgia,"Times New Roman",serif;
+    --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    --mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--bg);color:var(--body);
+    font-family:var(--sans);font-size:17px;line-height:1.55;
+  }
+  .road{
+    position:fixed;top:0;left:0;bottom:0;width:56px;background:var(--asphalt);
+    border-left:2px solid rgba(242,193,78,.28);border-right:2px solid rgba(242,193,78,.28);
+  }
+  .road::after{
+    content:"";position:absolute;top:0;bottom:0;left:50%;width:6px;margin-left:-3px;
+    background:repeating-linear-gradient(to bottom,var(--line) 0 30px,transparent 30px 56px);
+    opacity:.85;
+  }
+  .wrap{max-width:1000px;margin:0 auto;padding:0 24px 72px 96px}
+  header{padding:72px 0 8px}
+  .eyebrow{
+    font-family:var(--mono);font-size:13px;font-weight:700;letter-spacing:.28em;
+    color:var(--line);text-transform:uppercase;margin:0 0 14px
+  }
+  h1{
+    font-family:var(--display);font-weight:700;color:var(--txt);
+    font-size:clamp(38px,7vw,64px);line-height:1.05;margin:0 0 18px;letter-spacing:-.01em
+  }
+  .deck{color:var(--mute);font-size:19px;max-width:44ch;margin:0}
+
+  section{
+    position:relative;background:var(--panel);border-radius:8px;
+    padding:34px 32px 30px;margin:26px 0
+  }
+  section::before{
+    content:"";position:absolute;left:-66px;top:46px;width:16px;height:16px;border-radius:50%;
+    background:var(--line);box-shadow:0 0 0 12px var(--asphalt)
+  }
+  h2{
+    font-family:var(--display);font-weight:700;color:var(--txt);
+    font-size:clamp(26px,4.2vw,36px);line-height:1.15;margin:0 0 14px
+  }
+  .lead{color:#D6DEE3;font-size:19px;margin:0 0 20px}
+
+  ul{list-style:none;margin:0;padding:0}
+  ul li{position:relative;padding-left:30px;margin:0 0 12px}
+  ul li::before{
+    content:"";position:absolute;left:2px;top:.62em;width:7px;height:7px;
+    background:var(--line);border-radius:1px
+  }
+
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0 0 22px}
+  .box{background:var(--inset);border-left:3px solid var(--line);border-radius:4px;padding:20px 22px}
+  .box:nth-child(2){border-left-color:var(--go)}
+  .box .tag{
+    font-family:var(--mono);font-size:13px;font-weight:700;letter-spacing:.2em;
+    color:var(--line);text-transform:uppercase;display:block;margin-bottom:10px
+  }
+  .box:nth-child(2) .tag{color:var(--go)}
+  .box p{margin:0;font-size:17px}
+
+  .flow{display:flex;flex-direction:column;gap:12px;margin:0 0 22px}
+  .row{
+    background:var(--inset);border-left:3px solid var(--go);border-radius:4px;
+    padding:16px 22px;display:flex;flex-wrap:wrap;align-items:baseline;gap:14px
+  }
+  .row:nth-child(2){border-left-color:var(--line)}
+  .row b{color:var(--go);font-size:19px;font-weight:700;white-space:nowrap}
+  .row:nth-child(2) b{color:var(--line)}
+  .row .arw{color:var(--mute)}
+  .row span.res{color:var(--body)}
+
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:0 0 24px}
+  .stat{background:var(--inset);border-radius:4px;padding:22px 18px;text-align:center}
+  .stat .num{
+    font-family:var(--mono);font-weight:700;color:var(--go);
+    font-size:clamp(26px,4.4vw,36px);display:block;margin-bottom:12px
+  }
+  .stat .lab{font-size:15px;color:var(--mute);line-height:1.4}
+
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 22px}
+  .chip{
+    border:1px solid rgba(228,115,90,.45);background:#2A2220;color:#EDA292;
+    border-radius:20px;padding:7px 17px;font-size:16px
+  }
+
+  .case{
+    background:#141C1A;border:1px solid rgba(95,201,166,.35);border-radius:8px;
+    padding:30px 32px;margin:34px 0 0
+  }
+  .case .eyebrow{color:var(--go)}
+  .case p{margin:0;font-size:19px}
+
+  footer{
+    font-family:var(--mono);font-size:13px;color:var(--mute);
+    letter-spacing:.08em;padding:34px 0 0
+  }
+
+  @media (max-width:760px){
+    .road{width:26px}
+    .road::after{width:4px;margin-left:-2px}
+    .wrap{padding:0 18px 56px 46px}
+    section{padding:28px 22px 24px}
+    section::before{left:-33px;top:38px;width:11px;height:11px;box-shadow:0 0 0 8px var(--asphalt)}
+    .split,.stats{grid-template-columns:1fr}
+    header{padding:48px 0 4px}
+  }
+</style>
+</head>
+<body>
+<div class="road" aria-hidden="true"></div>
+
+<div class="wrap">
+  <header>
+    <p class="eyebrow">Webinar notes</p>
+    <h1>The OT driving assessment</h1>
+    <p class="deck">What it actually involves, when to refer, and what it costs a participant. Notes from a Better Rehab session on driving OT.</p>
+  </header>
+
+  <section>
+    <p class="eyebrow">Scope</p>
+    <h2>It is not a driving test</h2>
+    <p class="lead">A standard test asks whether someone meets the driving standard. The OT assessment asks what is affecting their driving and what can be done about it.</p>
+    <ul>
+      <li>Medico legal process, tied to the Austroads standards and state licensing rules.</li>
+      <li>Cognition, vision, physical function, fatigue, medication and anxiety are all in scope.</li>
+      <li>Outcomes range from unrestricted driving, to conditions, to vehicle mods, to stopping.</li>
+    </ul>
+  </section>
+
+  <section>
+    <p class="eyebrow">The process</p>
+    <h2>Two parts, two days</h2>
+    <div class="split">
+      <div class="box">
+        <span class="tag">Off road</span>
+        <p>About 90 minutes. Attention, memory, judgement, hazard awareness, vision, physical function, coordination.</p>
+      </div>
+      <div class="box">
+        <span class="tag">On road</span>
+        <p>About 60 minutes plus 30 for debrief. Driving instructor up front, OT in the back seat, multiple environments.</p>
+      </div>
+    </div>
+    <ul>
+      <li>Run on separate days so the OT can act on whatever the off road turns up.</li>
+      <li>Common tools: DriveSafe DriveAware, P-Drive, range of motion and manual muscle testing.</li>
+    </ul>
+  </section>
+
+  <section>
+    <p class="eyebrow">Pathways</p>
+    <h2>Not everyone is ready to be assessed</h2>
+    <p class="lead">If someone has never driven, or barely has, a formal assessment can do more harm than good and tells you very little.</p>
+    <div class="flow">
+      <div class="row"><b>Has driven before</b><span class="arw">&rarr;</span><span class="res">Straight to the formal assessment</span></div>
+      <div class="row"><b>New or blocked</b><span class="arw">&rarr;</span><span class="res">Readiness to Drive first, then the formal assessment</span></div>
+    </div>
+    <ul>
+      <li>Readiness to Drive is capacity building: skills, confidence, familiarity with the vehicle, prep for learner or provisional licensing.</li>
+      <li>It does not replace the formal assessment. It just gets them to a point where one is useful.</li>
+    </ul>
+  </section>
+
+  <section>
+    <p class="eyebrow">Referral</p>
+    <h2>Refer early, not after the crash</h2>
+    <p class="lead">The best time to refer is when driving becomes a meaningful goal, not when someone has already failed or had a setback.</p>
+    <div class="chips">
+      <span class="chip">Repeat prangs</span>
+      <span class="chip">Stacking fines</span>
+      <span class="chip">Slow responses</span>
+      <span class="chip">Uneasy passengers</span>
+      <span class="chip">Vehicle mods likely</span>
+      <span class="chip">Licensing questions</span>
+    </div>
+    <ul>
+      <li>You can ring and talk through a case before you formally refer.</li>
+      <li>Intake will want a medical clearance, brief medical history, GP consent and a copy of the licence.</li>
+    </ul>
+  </section>
+
+  <section>
+    <p class="eyebrow">Funding</p>
+    <h2>Set expectations before you refer</h2>
+    <div class="stats">
+      <div class="stat"><span class="num">10 hrs</span><span class="lab">Typical CB ask for the full assessment, report and follow up</span></div>
+      <div class="stat"><span class="num">$1,551</span><span class="lab">Quoted private rate for an assessment</span></div>
+      <div class="stat"><span class="num">120 hrs</span><span class="lab">Learner hours in NSW. The NDIS funds none of this</span></div>
+    </div>
+    <ul>
+      <li>The NDIS funds the extra lessons the disability creates, often 10 to 15 hours, not the whole learner requirement.</li>
+      <li>Driving OT comes out of the same capacity building funding as generalist OT. There is no separate line item.</li>
+      <li>The instructor is funded separately again and invoices under the driving school.</li>
+      <li>Their tip: ask for a modest block plus a quote for review in 12 months. It lands better than one big lump sum.</li>
+    </ul>
+  </section>
+
+  <section>
+    <p class="eyebrow">The line</p>
+    <h2>Where generalist stops</h2>
+    <div class="split">
+      <div class="box">
+        <span class="tag">Generalist OT</span>
+        <p>Spot the goal and build the foundations. Regulation, executive function, routines, community access, confidence.</p>
+      </div>
+      <div class="box">
+        <span class="tag">Driver trained OT</span>
+        <p>Fitness to drive, licensing advice, vehicle modifications, driving specific capacity building.</p>
+      </div>
+    </div>
+    <ul>
+      <li>You do not need to become the driving expert. You need to recognise the goal and know when to hand over.</li>
+    </ul>
+  </section>
+
+  <div class="case">
+    <p class="eyebrow">What it looks like when it works</p>
+    <p>Eighteen, ASD level 2 and ADHD, learner permit for a year, could not get into the car. Generalist OT built the sensory and regulation side. Driving OT ran graded exposure, starting with sitting in a parked car. Driving locally with a parent inside a month. Provisional licence within six.</p>
+  </div>
+
+  <footer>Summary of a Better Rehab webinar on driving OT.</footer>
+</div>
+</body>
+</html>
